@@ -28,6 +28,8 @@ def ipa_path
   Dir.glob("#{export_path}/*.ipa").first.to_s
 end
 
+if __FILE__ == $PROGRAM_NAME
+
 source_path = get_env_variable('AC_ANALYZER_SOURCE_PATH')
 threshold = get_env_variable('AC_ANALYZER_FILESIZE_THRESHOLD').to_f
 action = get_env_variable('AC_ANALYZER_FILESIZE_ACTION')
@@ -43,3 +45,5 @@ else
   puts 'Checking user supplied path'
   check_file_size(source_path, threshold, action)
 end
+
+end # if __FILE__ == $PROGRAM_NAME
